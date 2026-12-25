@@ -4,7 +4,9 @@ function ProductTab() {
   let options = ["hi-tech", "durable", "fast"];
   return (
     <>
-      <Product title="phone" price="10k" features={options} />
+      <Product title="phone" price={30000} />
+      <Product title="laptop" price={40000} />
+      <Product title="pen" price={1} />
     </>
   );
 }
