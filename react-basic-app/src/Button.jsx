@@ -1,13 +1,10 @@
-function printHello() {
+function handleClick(event) {
   console.log("hello");
-}
-
-function printBye() {
-  console.log("bye");
+  console.log(event);
 }
 
 function handleHover() {
-  console.log("hover");
+  console.log("bye");
 }
 
 function handoubleClick() {
@@ -17,8 +14,7 @@ function handoubleClick() {
 export default function Button() {
   return (
     <div>
-      <button onClick={printHello}>click me!</button>
-      <p onClick={printBye}>this parah is for event demo</p>
+      <button onClick={handleClick}>click me!</button>
       <p onMouseOver={handleHover}>
         Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quaerat sequi
         velit unde similique, nisi consectetur, ratione ut sit possimus quis
