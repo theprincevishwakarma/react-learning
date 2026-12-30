@@ -8,7 +8,10 @@ export default function TodoList() {
   let [newTodo, setNewTodo] = useState("");
 
   let addNewTask = () => {
-    setTodos((prevTodos) => [...prevTodos, { task: newTodo, id: uuidv4() }]);
+    setTodos((prevTodos) => [
+      ...prevTodos,
+      { task: newTodo, id: uuidv4(), isDone: false },
+    ]);
     setNewTodo("");
   };
 
@@ -42,7 +45,7 @@ export default function TodoList() {
   //   );
   // };
 
-  let markAllTask = () => {
+  let markAllDone = () => {
     setTodos((prevTodos) =>
       prevTodos.map((todo) => {
         return {
@@ -53,7 +56,7 @@ export default function TodoList() {
     );
   };
 
-  let markOneTask = (id) => {
+  let markAsDone = (id) => {
     setTodos((prevTodos) =>
       prevTodos.map((todo) => {
         if (todo.id === id) {
@@ -85,23 +88,19 @@ export default function TodoList() {
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            {todo.isDone ? (
-              <span style={{ textDecoration: "line-through" }}>
-                {todo.task}
-              </span>
-            ) : (
-              <span>{todo.task}</span>
-            )}
+            <span style={todo.isDone ? { textDecoration: "line-through" } : {}}>
+              {todo.task}
+            </span>
             &nbsp; &nbsp;
             {/* <button onClick={() => uppercaseOne(todo.id)}>UPPERCASE</button> */}
-            <button onClick={() => markOneTask(todo.id)}>Mark as Done</button>
+            <button onClick={() => markAsDone(todo.id)}>Mark as Done</button>
             &nbsp; &nbsp;
             <button onClick={() => deleteTask(todo.id)}>delete</button>
           </li>
         ))}
       </ul>
       {/* <button onClick={uppercaseAll}>UPPERCASE ALL</button> */}
-      <button onClick={markAllTask}>Mark as Done all</button>
+      <button onClick={markAllDone}>Mark as Done all</button>
     </div>
   );
 }
