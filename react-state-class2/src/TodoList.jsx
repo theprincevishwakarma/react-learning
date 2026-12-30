@@ -14,6 +14,17 @@ export default function TodoList() {
     setTodos((prevTodos) => prevTodos.filter((prevTodo) => prevTodo.id != id));
   };
 
+  let uppercaseAll = () => {
+    setTodos((prevTodos) =>
+      prevTodos.map((todo) => {
+        return {
+          ...todo,
+          task: todo.task.toUpperCase(),
+        };
+      }),
+    );
+  };
+
   return (
     <div>
       <h4>Todo List</h4>
@@ -33,10 +44,13 @@ export default function TodoList() {
           <li key={todo.id}>
             <span>{todo.task}</span>
             &nbsp; &nbsp;
+            <button onClick={() => uppercaseOne(todo.id)}>UPPERCASE</button>
+            &nbsp; &nbsp;
             <button onClick={() => deleteTask(todo.id)}>delete</button>
           </li>
         ))}
       </ul>
+      <button onClick={uppercaseAll}>UPPERCASE ALL</button>
     </div>
   );
 }
