@@ -10,6 +10,10 @@ export default function TodoList() {
     setNewTodo("");
   };
 
+  let deleteTask = (id) => {
+    setTodos((prevTodos) => prevTodos.filter((prevTodo) => prevTodo.id != id));
+  };
+
   return (
     <div>
       <h4>Todo List</h4>
@@ -26,7 +30,11 @@ export default function TodoList() {
       <h4>Tasks Todo</h4>
       <ul>
         {todos.map((todo) => (
-          <li key={todo.id}>{todo.task}</li>
+          <li key={todo.id}>
+            <span>{todo.task}</span>
+            &nbsp; &nbsp;
+            <button onClick={() => deleteTask(todo.id)}>delete</button>
+          </li>
         ))}
       </ul>
     </div>
