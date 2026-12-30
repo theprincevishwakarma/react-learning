@@ -25,6 +25,21 @@ export default function TodoList() {
     );
   };
 
+  let uppercaseOne = (id) => {
+    setTodos((prevTodos) =>
+      prevTodos.map((todo) => {
+        if (todo.id === id) {
+          return {
+            ...todo,
+            task: todo.task.toUpperCase(),
+          };
+        } else {
+          return todo;
+        }
+      }),
+    );
+  };
+
   return (
     <div>
       <h4>Todo List</h4>
