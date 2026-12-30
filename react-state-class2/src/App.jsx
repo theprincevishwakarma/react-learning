@@ -5,8 +5,8 @@ import TodoList from "./TodoList";
 function App() {
   return (
     <>
-      {/* <Lottery /> */}
-      <TodoList />
+      <Lottery />
+      {/* <TodoList /> */}
     </>
   );
 }
