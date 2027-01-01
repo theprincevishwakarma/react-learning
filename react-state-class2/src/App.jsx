@@ -7,7 +7,7 @@ import TodoList from "./TodoList";
 function App() {
   return (
     <>
-      <Ticket />
+      <Lottery n={3} winningSum={15} />
     </>
   );
 }

@@ -1,11 +1,13 @@
 import TicketNum from "./TicketNum";
+import "./Ticket.css";
 
-export default function Ticket({ arr = 1 }) {
+export default function Ticket({ ticket }) {
   return (
-    <div>
-      <TicketNum num={5} />
-      <TicketNum num={2} />
-      <TicketNum num={5} />
+    <div className="Ticket">
+      <p>Ticket</p>
+      {ticket.map((num, idx) => (
+        <TicketNum num={num} key={idx} />
+      ))}
     </div>
   );
 }
