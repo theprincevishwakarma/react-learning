@@ -7,9 +7,9 @@ import { sum } from "./helper";
 
 function App() {
   let winningSum = (ticket) => {
-    // return sum(arr) === 15;
-    // return arr[0] == 0;
-    return ticket.every((num) => num === ticket[0]);
+    return sum(ticket) === 15;
+    // return ticket[0] == 0;
+    // return ticket.every((num) => num === ticket[0]);
   };
 
   return (
